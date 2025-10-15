@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salta Obstáculos - Multijugador</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="panel">
+        <h1>Salta Obstáculos</h1>
+        <p>
+          Carrera infinita para dos jugadores. Usa <kbd>W</kbd> para el
+          Jugador&nbsp;1 y <kbd>↑</kbd> para el Jugador&nbsp;2.
+        </p>
+        <div class="scoreboard">
+          <div class="score" id="score-p1">Jugador 1: 0</div>
+          <div class="score" id="score-p2">Jugador 2: 0</div>
+        </div>
+        <div
+          id="connection-status"
+          class="status"
+          role="status"
+          aria-live="polite"
+        >
+          Conectando...
+        </div>
+        <button id="restart" class="hidden">Volver a jugar</button>
+      </header>
+      <canvas id="game" width="900" height="360" aria-label="Zona de juego"></canvas>
+    </main>
+    <footer class="panel">
+      <p>
+        Consejo: los obstáculos se hacen más veloces con el tiempo. ¡Salta en el
+        momento justo!
+      </p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
