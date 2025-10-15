@@ -1,46 +1,58 @@
-# Pruebachat
+# Endless Runner en Java
 
-Juego multijugador en tiempo real en el que dos jugadores deben saltar obstáculos
-para mantenerse con vida el mayor tiempo posible. El servidor sincroniza el
-estado para que cada jugador pueda conectarse desde cualquier dispositivo con un
-navegador moderno.
+Implementación en Java de un juego multijugador donde dos jugadores deben saltar
+obstáculos el mayor tiempo posible. Un servidor autoritativo mantiene la
+simulación y envía el estado a los clientes conectados. Cada cliente cuenta con
+una interfaz gráfica en Swing que muestra la carrera en tiempo real.
 
 ## Requisitos
 
-- [Node.js](https://nodejs.org/) 18 o superior
-- Acceso a Internet para instalar las dependencias indicadas en `package.json`
+- JDK 17 o superior instalado y disponible en el `PATH`.
+- Conectividad de red entre los dispositivos que ejecutarán el servidor y los
+  clientes.
 
-## Instalación
+## Compilación
 
-```bash
-npm install
-```
-
-## Cómo ejecutar el servidor
+Desde la raíz del repositorio:
 
 ```bash
-npm start
+javac -d out $(find src -name "*.java")
 ```
 
-Esto levanta un servidor HTTP/WebSocket en `http://localhost:3000`. Si deseas
-jugar desde otro dispositivo en la misma red, asegúrate de exponer el puerto
-3000 (por ejemplo, usando la IP local de tu equipo anfitrión).
+Este comando compila tanto el servidor como el cliente dentro del directorio
+`out`.
 
-## Cómo jugar
+## Ejecución del servidor
 
-1. Abre `http://<IP-del-servidor>:3000` en el navegador de cada jugador.
-2. El servidor asignará automáticamente los roles disponibles:
-   - Jugador 1 salta con **W** o **Barra espaciadora**.
-   - Jugador 2 salta con **Flecha ↑** o **Numpad 8**.
-   - Conexiones adicionales entran como espectadores hasta que quede un lugar
-     libre.
-3. Evita chocar con los obstáculos rojos. A medida que avanzas la velocidad
-   aumenta y la puntuación se sincroniza en tiempo real.
-4. Cuando ambos jugadores chocan, cualquiera de ellos puede reiniciar la partida
-   con el botón **Volver a jugar**.
+```bash
+java -cp out com.example.runner.GameServer [puerto]
+```
 
-## Tecnologías
+- `puerto` es opcional (por defecto 7777).
+- El servidor acepta hasta dos jugadores activos; conexiones adicionales entran
+  como espectadores hasta que haya un lugar disponible.
 
-- HTML5 Canvas para el renderizado 2D.
-- JavaScript para la interfaz y la comunicación en tiempo real.
-- Node.js, Express y WebSockets (`ws`) para el servidor multijugador.
+## Ejecución del cliente
+
+En cada dispositivo que vaya a jugar o ver la partida:
+
+```bash
+java -cp out com.example.runner.GameClient <host> <puerto>
+```
+
+- `<host>` debe apuntar a la dirección IP o nombre del servidor.
+- `<puerto>` debe coincidir con el puerto usado por el servidor.
+
+## Controles
+
+- Jugador 1: tecla **W** para saltar.
+- Jugador 2: tecla **Flecha arriba** para saltar.
+- Cualquier jugador puede presionar **R** para solicitar un reinicio de la
+  partida después de una colisión.
+
+## Estado del juego
+
+- El marcador muestra el tiempo de supervivencia de cada jugador en segundos y
+  el total de victorias acumuladas mientras dure la sesión del servidor.
+- Los obstáculos se sincronizan por el servidor para garantizar que todos los
+  clientes vean la misma carrera.
